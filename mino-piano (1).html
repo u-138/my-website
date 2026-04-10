@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>みのピアノ教室</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Zen+Maru+Gothic:wght@400;500;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink-light: #fff0f5;
+    --pink-soft: #ffd6e7;
+    --pink-main: #f4a0b5;
+    --pink-deep: #e07090;
+    --pink-dark: #c05070;
+    --cream: #fffaf8;
+    --brown-soft: #8b6060;
+    --text-main: #5a3a4a;
+    --text-light: #9a7080;
+    --white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Zen Maru Gothic', 'Noto Sans JP', sans-serif;
+    background-color: var(--cream);
+    color: var(--text-main);
+    overflow-x: hidden;
+  }
+
+  /* ===== FLOATING PETALS ===== */
+  .petal-bg {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .petal {
+    position: absolute;
+    top: -20px;
+    animation: fall linear infinite;
+    opacity: 0.5;
+    font-size: 18px;
+  }
+  @keyframes fall {
+    0%   { transform: translateY(-20px) rotate(0deg); opacity: 0.6; }
+    100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+  }
+  .petal:nth-child(1)  { left: 5%;  animation-duration: 8s;  animation-delay: 0s; }
+  .petal:nth-child(2)  { left: 15%; animation-duration: 12s; animation-delay: 2s; font-size: 12px; }
+  .petal:nth-child(3)  { left: 28%; animation-duration: 9s;  animation-delay: 5s; }
+  .petal:nth-child(4)  { left: 42%; animation-duration: 14s; animation-delay: 1s; font-size: 14px; }
+  .petal:nth-child(5)  { left: 55%; animation-duration: 10s; animation-delay: 7s; }
+  .petal:nth-child(6)  { left: 68%; animation-duration: 11s; animation-delay: 3s; font-size: 22px; }
+  .petal:nth-child(7)  { left: 80%; animation-duration: 8s;  animation-delay: 6s; font-size: 10px; }
+  .petal:nth-child(8)  { left: 92%; animation-duration: 13s; animation-delay: 4s; }
+
+  /* ===== NAV ===== */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(255, 240, 245, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 2px solid var(--pink-soft);
+    padding: 0 2rem;
+  }
+  .nav-inner {
+    max-width: 900px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+  }
+  .nav-logo {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.6rem;
+    color: var(--pink-deep);
+    text-decoration: none;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .nav-links {
+    display: flex; gap: 0.5rem; list-style: none;
+  }
+  .nav-links a {
+    display: block;
+    padding: 6px 14px;
+    border-radius: 20px;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-main);
+    transition: all 0.25s;
+  }
+  .nav-links a:hover {
+    background: var(--pink-soft);
+    color: var(--pink-dark);
+  }
+  .nav-links a.cta {
+    background: var(--pink-main);
+    color: white;
+  }
+  .nav-links a.cta:hover {
+    background: var(--pink-deep);
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    position: relative;
+    min-height: 92vh;
+    display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(160deg, #fff0f5 0%, #ffeef8 40%, #fff5f0 100%);
+    overflow: hidden;
+    padding: 4rem 2rem;
+  }
+  .hero-decoration {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--pink-soft) 0%, transparent 70%);
+  }
+  .hero-dec-1 { width: 500px; height: 500px; top: -100px; right: -100px; opacity: 0.6; }
+  .hero-dec-2 { width: 300px; height: 300px; bottom: -50px; left: -50px; opacity: 0.4; }
+
+  .hero-content {
+    position: relative; z-index: 1;
+    max-width: 700px; text-align: center;
+    animation: heroIn 1s ease-out;
+  }
+  @keyframes heroIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: var(--pink-soft);
+    color: var(--pink-dark);
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 4px 16px;
+    border-radius: 20px;
+    letter-spacing: 0.1em;
+    margin-bottom: 1.2rem;
+    animation: heroIn 1s 0.2s both;
+  }
+
+  .hero-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(3rem, 8vw, 5.5rem);
+    color: var(--pink-deep);
+    line-height: 1.1;
+    margin-bottom: 0.5rem;
+    animation: heroIn 1s 0.3s both;
+  }
+  .hero-subtitle {
+    font-size: clamp(1.1rem, 3vw, 1.5rem);
+    color: var(--text-main);
+    font-weight: 700;
+    margin-bottom: 1rem;
+    animation: heroIn 1s 0.4s both;
+  }
+  .hero-desc {
+    font-size: 1rem;
+    color: var(--text-light);
+    line-height: 1.8;
+    margin-bottom: 2.5rem;
+    animation: heroIn 1s 0.5s both;
+  }
+  .hero-btns {
+    display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+    animation: heroIn 1s 0.6s both;
+  }
+  .btn {
+    display: inline-block;
+    padding: 14px 32px;
+    border-radius: 50px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.3s;
+    font-family: 'Zen Maru Gothic', sans-serif;
+    cursor: pointer;
+    border: none;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--pink-main), var(--pink-deep));
+    color: white;
+    box-shadow: 0 6px 20px rgba(224,112,144,0.4);
+  }
+  .btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 28px rgba(224,112,144,0.5);
+  }
+  .btn-outline {
+    background: white;
+    color: var(--pink-deep);
+    border: 2px solid var(--pink-main);
+  }
+  .btn-outline:hover {
+    background: var(--pink-light);
+    transform: translateY(-3px);
+  }
+
+  .hero-notes {
+    position: absolute;
+    font-size: 2rem;
+    opacity: 0.25;
+    animation: float 4s ease-in-out infinite;
+  }
+  .hero-notes:nth-child(1) { top: 20%; left: 8%; animation-delay: 0s; }
+  .hero-notes:nth-child(2) { top: 60%; right: 10%; animation-delay: 1.5s; font-size: 1.5rem; }
+  .hero-notes:nth-child(3) { bottom: 20%; left: 20%; animation-delay: 0.8s; font-size: 1.2rem; }
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(-5deg); }
+    50% { transform: translateY(-12px) rotate(5deg); }
+  }
+
+  /* ===== SECTIONS ===== */
+  section { position: relative; z-index: 1; }
+
+  .section-wrap {
+    max-width: 900px; margin: 0 auto;
+    padding: 5rem 2rem;
+  }
+
+  .section-label {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--pink-soft);
+    color: var(--pink-dark);
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 4px 16px;
+    border-radius: 20px;
+    letter-spacing: 0.1em;
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 0.6rem;
+    line-height: 1.3;
+  }
+  .section-desc {
+    color: var(--text-light);
+    font-size: 0.95rem;
+    line-height: 1.9;
+    max-width: 560px;
+  }
+
+  /* ===== RECOMMEND ===== */
+  .recommend-bg {
+    background: linear-gradient(180deg, var(--cream) 0%, var(--pink-light) 100%);
+  }
+
+  .recommend-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.2rem;
+    margin-top: 2.5rem;
+  }
+  .recommend-card {
+    background: white;
+    border-radius: 20px;
+    padding: 1.8rem 1.5rem;
+    border: 2px solid var(--pink-soft);
+    display: flex; align-items: flex-start; gap: 1rem;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .recommend-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 4px;
+    background: linear-gradient(90deg, var(--pink-main), var(--pink-soft));
+  }
+  .recommend-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 32px rgba(244,160,181,0.25);
+  }
+  .recommend-icon {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: var(--pink-soft);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+  }
+  .recommend-text h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+    color: var(--text-main);
+  }
+  .recommend-text p {
+    font-size: 0.82rem;
+    color: var(--text-light);
+    line-height: 1.7;
+  }
+
+  /* ===== COURSES ===== */
+  .courses-bg { background: white; }
+
+  .courses-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+  }
+  .course-card {
+    background: var(--pink-light);
+    border-radius: 24px;
+    padding: 2rem 1.6rem;
+    border: 2px solid transparent;
+    transition: all 0.3s;
+    position: relative;
+  }
+  .course-card:hover {
+    border-color: var(--pink-main);
+    transform: translateY(-6px);
+    box-shadow: 0 16px 40px rgba(244,160,181,0.3);
+  }
+  .course-emoji {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+  .course-tag {
+    display: inline-block;
+    background: var(--pink-main);
+    color: white;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 2px 12px;
+    border-radius: 20px;
+    margin-bottom: 0.8rem;
+  }
+  .course-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: var(--text-main);
+  }
+  .course-desc {
+    font-size: 0.85rem;
+    color: var(--text-light);
+    line-height: 1.8;
+  }
+  .course-price {
+    margin-top: 1.2rem;
+    display: flex; align-items: baseline; gap: 4px;
+  }
+  .course-price-num {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--pink-deep);
+  }
+  .course-price-unit { font-size: 0.82rem; color: var(--text-light); }
+
+  /* ===== TEACHER ===== */
+  .teacher-bg {
+    background: linear-gradient(160deg, var(--pink-light) 0%, #fff5f0 100%);
+  }
+  .teacher-inner {
+    display: flex; gap: 3rem; align-items: center;
+    flex-wrap: wrap;
+  }
+  .teacher-avatar {
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--pink-soft), var(--pink-main));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 5rem;
+    flex-shrink: 0;
+    box-shadow: 0 10px 40px rgba(244,160,181,0.4);
+    position: relative;
+  }
+  .teacher-avatar::after {
+    content: '🎵';
+    position: absolute;
+    bottom: 5px; right: 5px;
+    font-size: 1.5rem;
+    background: white;
+    border-radius: 50%;
+    width: 44px; height: 44px;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+  .teacher-info { flex: 1; min-width: 240px; }
+  .teacher-name {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 0.3rem;
+  }
+  .teacher-name span { color: var(--pink-deep); }
+  .teacher-role {
+    font-size: 0.85rem;
+    color: var(--pink-deep);
+    font-weight: 500;
+    margin-bottom: 1.2rem;
+  }
+  .teacher-bio {
+    font-size: 0.9rem;
+    color: var(--text-light);
+    line-height: 1.9;
+    margin-bottom: 1.5rem;
+  }
+  .teacher-career {
+    list-style: none;
+    display: flex; flex-direction: column; gap: 0.5rem;
+  }
+  .teacher-career li {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 0.85rem;
+    color: var(--text-main);
+  }
+  .teacher-career li::before {
+    content: '🌸';
+    font-size: 0.8rem;
+  }
+
+  /* ===== FLOW ===== */
+  .flow-bg { background: white; }
+  .flow-steps {
+    display: flex; flex-direction: column; gap: 1rem;
+    margin-top: 2.5rem;
+    max-width: 600px;
+  }
+  .flow-step {
+    display: flex; gap: 1.2rem; align-items: flex-start;
+  }
+  .flow-num {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--pink-main), var(--pink-deep));
+    color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 1rem;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(224,112,144,0.35);
+  }
+  .flow-body h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.2rem; }
+  .flow-body p { font-size: 0.85rem; color: var(--text-light); line-height: 1.7; }
+  .flow-connector {
+    width: 2px; height: 20px;
+    background: var(--pink-soft);
+    margin-left: 21px;
+  }
+
+  /* ===== FAQ ===== */
+  .faq-bg { background: var(--pink-light); }
+  .faq-list {
+    display: flex; flex-direction: column; gap: 1rem;
+    margin-top: 2.5rem;
+    max-width: 680px;
+  }
+  .faq-item {
+    background: white;
+    border-radius: 16px;
+    border: 2px solid var(--pink-soft);
+    overflow: hidden;
+  }
+  .faq-q {
+    width: 100%;
+    background: none; border: none; cursor: pointer;
+    padding: 1.2rem 1.5rem;
+    display: flex; align-items: center; gap: 0.8rem;
+    text-align: left;
+    font-family: 'Zen Maru Gothic', sans-serif;
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--text-main);
+    transition: background 0.2s;
+  }
+  .faq-q:hover { background: var(--pink-light); }
+  .faq-q-icon {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--pink-soft);
+    color: var(--pink-dark);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 0.85rem;
+    flex-shrink: 0;
+  }
+  .faq-q-arrow {
+    margin-left: auto;
+    font-size: 0.8rem;
+    color: var(--pink-main);
+    transition: transform 0.3s;
+  }
+  .faq-item.open .faq-q-arrow { transform: rotate(180deg); }
+  .faq-a {
+    max-height: 0; overflow: hidden;
+    transition: max-height 0.35s ease, padding 0.3s;
+    padding: 0 1.5rem;
+  }
+  .faq-item.open .faq-a {
+    max-height: 300px;
+    padding: 0 1.5rem 1.2rem;
+  }
+  .faq-a p {
+    font-size: 0.87rem;
+    color: var(--text-light);
+    line-height: 1.8;
+    border-top: 1px solid var(--pink-soft);
+    padding-top: 0.8rem;
+  }
+
+  /* ===== CONTACT ===== */
+  .contact-bg {
+    background: linear-gradient(160deg, #fff0f5 0%, #ffe8f4 100%);
+  }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-top: 2.5rem;
+  }
+  @media (max-width: 600px) { .contact-grid { grid-template-columns: 1fr; } }
+
+  .contact-info-card {
+    background: white;
+    border-radius: 24px;
+    padding: 2rem;
+    border: 2px solid var(--pink-soft);
+  }
+  .contact-info-card h3 {
+    font-size: 1rem; font-weight: 700;
+    margin-bottom: 1.2rem; color: var(--pink-dark);
+    display: flex; align-items: center; gap: 6px;
+  }
+  .contact-item {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 0.88rem; margin-bottom: 0.8rem;
+    color: var(--text-main);
+  }
+  .contact-item-icon { font-size: 1.1rem; }
+
+  .contact-form-card {
+    background: white;
+    border-radius: 24px;
+    padding: 2rem;
+    border: 2px solid var(--pink-soft);
+    grid-column: 1 / -1;
+  }
+  .contact-form-card h3 {
+    font-size: 1.1rem; font-weight: 700;
+    margin-bottom: 1.5rem; color: var(--text-main);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .form-row { margin-bottom: 1.2rem; }
+  .form-label {
+    display: block;
+    font-size: 0.82rem; font-weight: 700;
+    color: var(--text-main); margin-bottom: 0.4rem;
+  }
+  .form-label span { color: var(--pink-deep); margin-left: 4px; font-size: 0.75rem; }
+  .form-input, .form-select, .form-textarea {
+    width: 100%;
+    border: 2px solid var(--pink-soft);
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 0.9rem;
+    color: var(--text-main);
+    background: var(--pink-light);
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .form-input:focus, .form-select:focus, .form-textarea:focus {
+    border-color: var(--pink-main);
+    background: white;
+  }
+  .form-textarea { resize: vertical; min-height: 110px; }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  @media (max-width: 500px) { .form-grid { grid-template-columns: 1fr; } }
+
+  .form-submit {
+    width: 100%;
+    padding: 14px;
+    border-radius: 50px;
+    border: none;
+    background: linear-gradient(135deg, var(--pink-main), var(--pink-deep));
+    color: white;
+    font-size: 1rem;
+    font-weight: 700;
+    font-family: 'Zen Maru Gothic', sans-serif;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(224,112,144,0.4);
+    transition: all 0.3s;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .form-submit:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 28px rgba(224,112,144,0.5);
+  }
+
+  .success-msg {
+    display: none;
+    background: linear-gradient(135deg, #ffeef6, #fff0f5);
+    border: 2px solid var(--pink-main);
+    border-radius: 16px;
+    padding: 1.5rem;
+    text-align: center;
+    margin-top: 1rem;
+  }
+  .success-msg.show { display: block; animation: fadeIn 0.5s; }
+  .success-msg .emoji { font-size: 2rem; margin-bottom: 0.5rem; display: block; }
+  .success-msg p { color: var(--pink-dark); font-weight: 700; }
+  @keyframes fadeIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+
+  /* ===== MAP PLACEHOLDER ===== */
+  .map-placeholder {
+    background: var(--pink-light);
+    border: 2px dashed var(--pink-main);
+    border-radius: 16px;
+    padding: 2.5rem;
+    text-align: center;
+    color: var(--text-light);
+    font-size: 0.9rem;
+  }
+  .map-placeholder .icon { font-size: 2rem; margin-bottom: 0.5rem; display: block; }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--text-main);
+    color: rgba(255,255,255,0.7);
+    text-align: center;
+    padding: 2.5rem 1rem;
+    position: relative; z-index: 1;
+  }
+  .footer-logo {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.8rem;
+    color: var(--pink-soft);
+    margin-bottom: 0.5rem;
+  }
+  .footer-links {
+    display: flex; gap: 1.5rem; justify-content: center;
+    list-style: none; margin: 1rem 0;
+    flex-wrap: wrap;
+  }
+  .footer-links a {
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    font-size: 0.82rem;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--pink-soft); }
+  .footer-copy { font-size: 0.78rem; opacity: 0.5; margin-top: 1rem; }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 600px) {
+    .nav-links { display: none; }
+    .teacher-inner { flex-direction: column; align-items: center; text-align: center; }
+    .teacher-avatar { width: 150px; height: 150px; font-size: 4rem; }
+    .contact-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ===== DIVIDER ===== */
+  .wave-divider {
+    line-height: 0;
+    overflow: hidden;
+  }
+  .wave-divider svg { display: block; width: 100%; }
+</style>
+</head>
+<body>
+
+<!-- Floating petals -->
+<div class="petal-bg">
+  <span class="petal">🌸</span>
+  <span class="petal">🌸</span>
+  <span class="petal">🌸</span>
+  <span class="petal">🌸</span>
+  <span class="petal">🌸</span>
+  <span class="petal">🌸</span>
+  <span class="petal">🌸</span>
+  <span class="petal">🌸</span>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo">🎹 みのピアノ教室</a>
+    <ul class="nav-links">
+      <li><a href="#recommend">こんな方に</a></li>
+      <li><a href="#courses">コース</a></li>
+      <li><a href="#teacher">講師</a></li>
+      <li><a href="#flow">体験の流れ</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact" class="cta">📩 お問い合わせ</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero">
+    <div class="hero-decoration hero-dec-1"></div>
+    <div class="hero-decoration hero-dec-2"></div>
+    <span class="hero-notes" style="top:18%;left:6%">🎵</span>
+    <span class="hero-notes" style="top:60%;right:8%">🎶</span>
+    <span class="hero-notes" style="bottom:22%;left:18%">♪</span>
+    <div class="hero-content">
+      <div class="hero-badge">🌸 サンライフ付近・体験レッスン受付中</div>
+      <h1 class="hero-title">みのピアノ教室</h1>
+      <p class="hero-subtitle">丁寧に・楽しく続けられるピアノ教室</p>
+      <p class="hero-desc">
+        はじめてのお子さまから大人の方まで、<br>
+        一人ひとりのペースに合わせてレッスンします🎹<br>
+        まずは体験レッスンから気軽にどうぞ！
+      </p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn btn-primary">🌸 体験レッスンを申し込む</a>
+        <a href="#courses" class="btn btn-outline">コースを見る ▶</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RECOMMEND -->
+<section id="recommend" class="recommend-bg">
+  <div class="section-wrap">
+    <div class="section-label">🌸 こんな方におすすめ</div>
+    <h2 class="section-title">どんな方でも大歓迎！</h2>
+    <p class="section-desc">年齢や経験を問わず、ピアノを楽しみたい全ての方のためのレッスンです。</p>
+    <div class="recommend-grid">
+      <div class="recommend-card">
+        <div class="recommend-icon">🎀</div>
+        <div class="recommend-text">
+          <h3>はじめてピアノを習うお子さま</h3>
+          <p>楽譜の読み方から丁寧にレクチャー。楽しみながら基礎をしっかり身につけます。</p>
+        </div>
+      </div>
+      <div class="recommend-card">
+        <div class="recommend-icon">😊</div>
+        <div class="recommend-text">
+          <h3>楽しく続けたい方</h3>
+          <p>好きな曲を弾きながら、自然とレベルアップ。無理なく長く続けられる環境です。</p>
+        </div>
+      </div>
+      <div class="recommend-card">
+        <div class="recommend-icon">🌟</div>
+        <div class="recommend-text">
+          <h3>大人になってピアノを始めたい方</h3>
+          <p>「子どもの頃からやりたかった」を今から叶えましょう。初心者の大人も大歓迎！</p>
+        </div>
+      </div>
+      <div class="recommend-card">
+        <div class="recommend-icon">🏆</div>
+        <div class="recommend-text">
+          <h3>受験・コンクールを目指す方</h3>
+          <p>音高・音大受験、コンクール対策まで幅広く対応。本格的な指導もお任せください。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COURSES -->
+<section id="courses" class="courses-bg">
+  <div class="section-wrap">
+    <div class="section-label">🎹 レッスン内容</div>
+    <h2 class="section-title">あなたに合ったコースで始めよう</h2>
+    <p class="section-desc">お子さまから大人まで、目標に合わせてコースをお選びいただけます。</p>
+    <div class="courses-grid">
+      <div class="course-card">
+        <span class="course-emoji">🎀</span>
+        <span class="course-tag">子ども向け</span>
+        <h3 class="course-title">キッズピアノコース</h3>
+        <p class="course-desc">楽しく基礎から♪ リズムや読譜もじっくり習得。発表会への参加もサポートします！</p>
+        <div class="course-price">
+          <span class="course-price-num">¥4,000</span>
+          <span class="course-price-unit">〜 / 月</span>
+        </div>
+      </div>
+      <div class="course-card">
+        <span class="course-emoji">☕</span>
+        <span class="course-tag">大人向け</span>
+        <h3 class="course-title">大人の趣味ピアノコース</h3>
+        <p class="course-desc">初心者歓迎♪ 好きな曲で楽しくレッスン。弾きたい曲のリクエストもOK！</p>
+        <div class="course-price">
+          <span class="course-price-num">¥4,000</span>
+          <span class="course-price-unit">〜 / 月</span>
+        </div>
+      </div>
+      <div class="course-card">
+        <span class="course-emoji">🏆</span>
+        <span class="course-tag">受験・コンクール対策</span>
+        <h3 class="course-title">受験・コンクール対応コース</h3>
+        <p class="course-desc">音高・音大受験対応。コンクール対策も丁寧にサポート。本格的な指導が受けられます。</p>
+        <div class="course-price">
+          <span class="course-price-num">¥5,000</span>
+          <span class="course-price-unit">〜 / 月</span>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:2rem; padding:1.2rem 1.5rem; background:var(--pink-light); border-radius:16px; border:2px solid var(--pink-soft); font-size:0.87rem; color:var(--text-light);">
+      💡 <strong style="color:var(--text-main)">体験レッスン</strong>は無料でご参加いただけます！まずはお気軽にお申し込みください。
+    </div>
+  </div>
+</section>
+
+<!-- TEACHER -->
+<section id="teacher" class="teacher-bg">
+  <div class="section-wrap">
+    <div class="section-label">🎵 講師紹介</div>
+    <div class="teacher-inner" style="margin-top:2rem;">
+      <div class="teacher-avatar">🎹</div>
+      <div class="teacher-info">
+        <h2 class="teacher-name"><span>三野</span> さくら</h2>
+        <p class="teacher-role">🌸 みのピアノ教室 代表講師</p>
+        <p class="teacher-bio">
+          ピアノが大好きな全ての方に、楽しくて丁寧なレッスンを届けたい。<br>
+          そんな想いで教室を開きました。一人ひとりのペースを大切に、<br>
+          笑顔で通える教室づくりを心がけています。
+        </p>
+        <ul class="teacher-career">
+          <li>桐朋学園大学 ピアノ専攻・卒業</li>
+          <li>国立音楽大学 クルフロース・リトミック専門コース修了</li>
+          <li>幼児音楽指導者養成コース 在籍中</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FLOW -->
+<section id="flow" class="flow-bg">
+  <div class="section-wrap">
+    <div class="section-label">📋 体験レッスンの流れ</div>
+    <h2 class="section-title">はじめての方も安心！</h2>
+    <div class="flow-steps">
+      <div class="flow-step">
+        <div class="flow-num">1</div>
+        <div class="flow-body">
+          <h3>お問い合わせ・申し込み</h3>
+          <p>LINE・メール・フォームからお気軽にご連絡ください。日程を一緒に決めます。</p>
+        </div>
+      </div>
+      <div class="flow-connector"></div>
+      <div class="flow-step">
+        <div class="flow-num">2</div>
+        <div class="flow-body">
+          <h3>体験レッスン（無料）</h3>
+          <p>約30〜45分。ご希望の曲や目標をヒアリングしながら実際にレッスン体験！</p>
+        </div>
+      </div>
+      <div class="flow-connector"></div>
+      <div class="flow-step">
+        <div class="flow-num">3</div>
+        <div class="flow-body">
+          <h3>コース・日程を決める</h3>
+          <p>体験後にご希望のコースと定期レッスン日を決めます。プレッシャーなし◎</p>
+        </div>
+      </div>
+      <div class="flow-connector"></div>
+      <div class="flow-step">
+        <div class="flow-num">4</div>
+        <div class="flow-body">
+          <h3>レッスンスタート！</h3>
+          <p>楽しいピアノライフの始まりです🎵 いつでも相談しながら進めていきます。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="faq-bg">
+  <div class="section-wrap">
+    <div class="section-label">❓ よくある質問</div>
+    <h2 class="section-title">気になること、解決します！</h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-q-icon">Q</span>
+          ピアノがなくても始められますか？
+          <span class="faq-q-arrow">▼</span>
+        </button>
+        <div class="faq-a">
+          <p>はい、大丈夫です！最初は鍵盤付きの電子キーボードでも練習できます。購入の際のアドバイスもいたしますので、お気軽にご相談ください。</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-q-icon">Q</span>
+          何歳から通えますか？
+          <span class="faq-q-arrow">▼</span>
+        </button>
+        <div class="faq-a">
+          <p>3〜4歳頃から受け付けています。お子さまの発達に合わせてリトミックなども取り入れながら、楽しくレッスンを進めます。大人の方も年齢制限なくご参加いただけます。</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-q-icon">Q</span>
+          振替レッスンはできますか？
+          <span class="faq-q-arrow">▼</span>
+        </button>
+        <div class="faq-a">
+          <p>はい、ご都合が合えば振替対応をしております。事前にLINEやメールでご連絡いただければ調整いたします。</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-q-icon">Q</span>
+          発表会はありますか？
+          <span class="faq-q-arrow">▼</span>
+        </button>
+        <div class="faq-a">
+          <p>年に1〜2回、発表会を行っています。参加は任意ですので、プレッシャーなく楽しんでいただけます。初めての発表会でも丁寧にサポートします🌸</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-q-icon">Q</span>
+          体験レッスンは無料ですか？
+          <span class="faq-q-arrow">▼</span>
+        </button>
+        <div class="faq-a">
+          <p>はい、体験レッスンは無料で受けていただけます。入会の義務もございませんので、まずはお気軽にご参加ください！</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-bg">
+  <div class="section-wrap">
+    <div class="section-label">📩 お問い合わせ</div>
+    <h2 class="section-title">体験レッスン・お問い合わせ</h2>
+    <p class="section-desc">お気軽にご連絡ください。2営業日以内にご返信いたします🌸</p>
+
+    <div class="contact-grid">
+      <!-- Info -->
+      <div class="contact-info-card">
+        <h3>📍 教室情報</h3>
+        <div class="contact-item">
+          <span class="contact-item-icon">🏠</span>
+          <span>サンライフ付近（詳細はお問い合わせ後にご案内）</span>
+        </div>
+        <div class="contact-item">
+          <span class="contact-item-icon">📅</span>
+          <span>月〜土 10:00〜20:00</span>
+        </div>
+        <div class="contact-item">
+          <span class="contact-item-icon">💰</span>
+          <span>月謝：4,000円〜</span>
+        </div>
+        <div class="contact-item">
+          <span class="contact-item-icon">🎁</span>
+          <span>体験レッスン：無料</span>
+        </div>
+      </div>
+
+      <!-- Contact methods -->
+      <div class="contact-info-card">
+        <h3>💬 連絡方法</h3>
+        <div class="contact-item">
+          <span class="contact-item-icon">💚</span>
+          <span>LINE ID：<strong>OOOOO</strong></span>
+        </div>
+        <div class="contact-item">
+          <span class="contact-item-icon">📧</span>
+          <span>mail：<strong><a href="mailto:info@example.com">info@example.com</a></strong></span>
+        </div>
+        <div style="margin-top:1.2rem; padding:1rem; background:var(--pink-light); border-radius:12px; font-size:0.82rem; color:var(--text-light);">
+          🌸 LINEからのメッセージが一番早くお返事できます！お気軽にどうぞ。
+        </div>
+      </div>
+
+      <!-- Form -->
+      <div class="contact-form-card">
+        <h3>✉️ お問い合わせフォーム</h3>
+        <div id="contact-form">
+          <div class="form-grid">
+            <div class="form-row">
+              <label class="form-label">お名前<span>必須</span></label>
+              <input class="form-input" type="text" placeholder="例：山田 花子" id="name">
+            </div>
+            <div class="form-row">
+              <label class="form-label">お子さまの年齢（任意）</label>
+              <input class="form-input" type="text" placeholder="例：6歳" id="age">
+            </div>
+          </div>
+          <div class="form-row">
+            <label class="form-label">メールアドレス<span>必須</span></label>
+            <input class="form-input" type="email" placeholder="例：example@mail.com" id="email">
+          </div>
+          <div class="form-row">
+            <label class="form-label">お問い合わせ内容<span>必須</span></label>
+            <select class="form-select" id="type">
+              <option value="">選択してください</option>
+              <option>体験レッスンの申し込み</option>
+              <option>コースについて</option>
+              <option>料金について</option>
+              <option>その他</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label class="form-label">メッセージ</label>
+            <textarea class="form-textarea" placeholder="ご質問・ご希望などご自由にお書きください" id="message"></textarea>
+          </div>
+          <button class="form-submit" onclick="submitForm()">
+            🌸 送信する
+          </button>
+        </div>
+        <div class="success-msg" id="success-msg">
+          <span class="emoji">🌸</span>
+          <p>お問い合わせありがとうございます！<br>2営業日以内にご連絡いたします。</p>
+        </div>
+      </div>
+
+      <!-- Map -->
+      <div class="contact-info-card" style="grid-column: 1 / -1;">
+        <h3>🗺️ アクセス</h3>
+        <div class="map-placeholder">
+          <span class="icon">📍</span>
+          サンライフ付近<br>
+          <small>詳しい場所はお問い合わせ後にご案内いたします</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">みのピアノ教室 🎹</div>
+  <ul class="footer-links">
+    <li><a href="#recommend">こんな方に</a></li>
+    <li><a href="#courses">コース</a></li>
+    <li><a href="#teacher">講師</a></li>
+    <li><a href="#flow">体験の流れ</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#contact">お問い合わせ</a></li>
+  </ul>
+  <p class="footer-copy">© 2025 みのピアノ教室 Mino Piano School. All rights reserved.</p>
+</footer>
+
+<script>
+  function toggleFaq(btn) {
+    const item = btn.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+
+  function submitForm() {
+    const name = document.getElementById('name').value;
+    const email = document.getElementById('email').value;
+    const type = document.getElementById('type').value;
+    if (!name || !email || !type) {
+      alert('必須項目を入力してください。');
+      return;
+    }
+    document.getElementById('contact-form').style.display = 'none';
+    document.getElementById('success-msg').classList.add('show');
+  }
+
+  // Intersection observer for fade-in
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.recommend-card, .course-card, .flow-step, .faq-item, .contact-info-card, .contact-form-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
